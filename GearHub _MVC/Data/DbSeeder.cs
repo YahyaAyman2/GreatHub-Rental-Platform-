@@ -29,8 +29,7 @@ namespace GearHub.Data
             }
 
             // ---------- 2. Admin account ----------
-            // The details come from the "SeedAdmin" section of appsettings.Development.json
-            // on your computer, or appsettings.Production.json on the live server,
+            // The details come from appsettings.Development.json ("SeedAdmin" section),
             // so the password is not written inside our C# code.
             var adminEmail = configuration["SeedAdmin:Email"];
             var adminPassword = configuration["SeedAdmin:Password"];

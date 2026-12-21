@@ -61,12 +61,6 @@ namespace GearHub
             // live per request; at startup there is no request, so we make one.
             using (var scope = app.Services.CreateScope())
             {
-                // Create or update the database tables (applies any migration not applied yet).
-                // On the live server this builds the whole database on the first start,
-                // so nobody has to run "Update-Database" there by hand.
-                var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-                await db.Database.MigrateAsync();
-
                 await DbSeeder.SeedAsync(scope.ServiceProvider, app.Configuration);
             }
 
@@ -77,7 +71,7 @@ namespace GearHub
                 app.UseExceptionHandler("/Home/Error");
                 app.UseHsts();
 
-                // Send http:// visitors to https:// — only on the live server.
+                // Send http:// visitors to https:// — only outside Development.
                 // On your computer the app runs on http://localhost:5029 only (no https port),
                 // so turning this on there just prints a warning.
                 app.UseHttpsRedirection();
