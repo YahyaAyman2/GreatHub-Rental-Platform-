@@ -74,7 +74,7 @@ These are switched on in `_ViewImports.cshtml`. On the server, they turn into no
 |---|---|
 | `wwwroot/lib/bootstrap/` | Bootstrap 5: the grid (`row`, `col-md-6`), spacing (`mb-3`, `gap-2`), form controls and the mobile menu |
 | `wwwroot/lib/bootstrap-icons/` | The icons: `<i class="bi bi-camera"></i>` |
-| `wwwroot/css/site.css` | **Our own design.** Every class that starts with `gh-` comes from here (colors, buttons, cards, tables, the tag, the slip) |
+| `wwwroot/css/site.css` | **Our own design.** Every class with a plain English name, like `item-card`, `status-tag`, `booking-slip` or `btn-yellow`, comes from here. The top of the file lists them by page |
 | `wwwroot/js/site.js` | **Our own JavaScript**: filters, price calculator, photo preview and photo check |
 | `wwwroot/lib/jquery-validation*` | Client-side form validation. It reads the `data-val-*` attributes made by `asp-for` |
 
@@ -103,9 +103,9 @@ What it contains, from top to bottom:
    - `Active("Equipment", "Index")` is a small function that returns `"active"` for the current page. That class underlines the matching navbar link.
    - `isLoggedIn` and `isAdmin` are worked out once and reused below.
 2. **`<head>`:** the page title (`@ViewData["Title"] · GearHub`), Bootstrap CSS, Bootstrap Icons, `site.css`, and a *preload* of the Archivo font, so the text appears in the right font straight away.
-3. **The "Skip to content" link** (`gh-skip`). It is hidden until someone presses Tab, so keyboard users can jump past the menu.
-4. **The navbar** (`<nav class="navbar navbar-expand-lg gh-nav">`):
-   - **The logo** links to Home. The yellow tag shape is pure CSS (`gh-logo-tag`).
+3. **The "Skip to content" link** (`skip-link`). It is hidden until someone presses Tab, so keyboard users can jump past the menu.
+4. **The navbar** (`<nav class="navbar navbar-expand-lg top-navbar">`):
+   - **The logo** links to Home. The yellow tag shape is pure CSS (`logo-tag`).
    - **The ☰ button** (`navbar-toggler`) appears on small screens. Bootstrap's JavaScript opens and closes `#mainMenu` through `data-bs-toggle="collapse"`.
    - **The links depend on who is logged in**, using `isLoggedIn`, `isAdmin` and `User.IsInRole("User")`:
 
@@ -126,14 +126,14 @@ What it contains, from top to bottom:
 ### `Views/Shared/_LoginPartial.cshtml`: the right side of the navbar
 - `@inject UserManager<ApplicationUser> UserManager` asks ASP.NET for the Identity service, so the view can load the full user (`GetUserAsync(User)`) and read their `FullName` and photo.
 - **First name only:** `FullName.Trim().Split(' ')[0]` takes "Yahya Ayman" and gives "Yahya".
-- **The photo is a link to My profile** (`<a class="gh-avatar-link" asp-controller="Profile">`). With no photo, a yellow circle shows the first letter (`nav-avatar-initial`). The yellow ring on hover comes from `.gh-avatar-link:hover` in `site.css`.
-- **The Admin label:** `@if (User.IsInRole("Admin")) { <span class="gh-role">Admin</span> }`.
+- **The photo is a link to My profile** (`<a class="profile-photo-link" asp-controller="Profile">`). With no photo, a yellow circle shows the first letter (`navbar-photo-letter`). The yellow ring on hover comes from `.profile-photo-link:hover` in `site.css`.
+- **The Admin label:** `@if (User.IsInRole("Admin")) { <span class="admin-label">Admin</span> }`.
 - **Log out is a `<form method="post">`, not a link.** Logging out changes something, so it must be a POST with the anti-forgery token. Otherwise, another site could log you out with a hidden link.
 - **For visitors:** "Log in" and "Create an account".
 
 ### `Views/Shared/_Alerts.cshtml`: the green and red messages
 - A controller does `TempData["Success"] = "Booked! ..."` and then redirects. On the next page, the layout includes this partial.
-- `TempData["Success"] is string success` reads the message (it is then deleted automatically) and shows a green `gh-alert-success` box. `TempData["Error"]` gives a red box.
+- `TempData["Success"] is string success` reads the message (it is then deleted automatically) and shows a green `message-success` box. `TempData["Error"]` gives a red box.
 - The × button uses Bootstrap's `data-bs-dismiss="alert"`.
 
 ### `Views/Shared/_ValidationScriptsPartial.cshtml`
@@ -144,7 +144,7 @@ Loads jQuery Validation and jQuery Validation Unobtrusive. Pages with forms add 
 ### `Views/Shared/NotFound.cshtml`
 - The friendly "We couldn't find that item" page.
 - `EquipmentController.ItemNotFound()` sets the status to 404 and returns this view when an id is wrong (for example `/Equipment/Details/999`).
-- It reuses the paper tag look (`gh-tag gh-tag-maintenance`) for "Not on the shelf".
+- It reuses the paper tag look (`status-tag status-maintenance`) for "Not on the shelf".
 
 ### `Views/Shared/Error.cshtml`
 - Shown by `HomeController.Error` when the app crashes outside Development mode.
@@ -176,21 +176,21 @@ return View("UserHome", model);                                         // custo
 | Hero | Headline, "Browse the catalog" and "Create a free account" buttons, the gear photo | Text, and `wwwroot/images/site/hero-gear.jpg` |
 | Hero facts | **items to rent**, **available today**, **lowest daily price** | `Model.TotalItems`, `Model.AvailableNow`, `Model.LowestPrice` (formatted with `Pricing.Format`) |
 | What you can rent | One tile for each category: icon, name, "2 of 3 available". Each tile opens `/Equipment?category=ID` | `Model.Categories` (a list of `CategorySummary`) |
-| How renting works | 3 numbered steps. The numbers come from CSS (`counter` in `.gh-step`), because it really is a sequence | Text |
+| How renting works | 3 numbered steps. The numbers come from CSS (`counter` in `.how-step`), because it really is a sequence | Text |
 | Available today | Up to 4 available items as cards (`_Card` partial) | `Model.AvailableItems` |
 | Call to action | Yellow band with "Create a free account" | Text |
 
 ### `UserHome.cshtml` (customers), `@model UserHomeViewModel`
 - **"Welcome back, First name"**, and "You have N items out."
-- **Your active bookings:** one small slip (`gh-mini-slip`) for each active booking, with a photo, a link to the item, the return date and total, and "**N days left**":
+- **Your active bookings:** one small slip (`booking-mini-card`) for each active booking, with a photo, a link to the item, the return date and total, and "**N days left**":
   - The days left are worked out in the view with `(b.EndDate - today).Days`.
   - The `soon` class turns it orange when 1 day or less is left.
-  - If there are none, an empty-state box (`gh-empty`) with a button.
+  - If there are none, an empty-state box (`empty-box`) with a button.
 - **Browse by category:** the same tiles as the landing page.
 - **Available today:** up to 4 cards.
 
 ### `AdminDashboard.cshtml` (Admin), `@model AdminDashboardViewModel`
-- **6 number tiles** (`gh-stats`): Items, Available, Booked, In maintenance, Customers, Bookings this month. The colored dots match the status tag colors.
+- **6 number tiles** (`number-tiles`): Items, Available, Booked, In maintenance, Customers, Bookings this month. The colored dots match the status tag colors.
 - **Due back soonest:** active bookings ordered by `EndDate`, with the customer's name and phone, and "Tomorrow" or "In N days".
 - **In maintenance:** each such item, with an Edit button.
 - **Latest bookings:** the 5 newest, with the total.
@@ -202,7 +202,7 @@ return View("UserHome", model);                                         // custo
 **Controller:** `AccountController`. It uses Identity's `UserManager` (create users, add roles) and `SignInManager` (log in and out, cookies).
 
 ### `Register.cshtml`, `@model RegisterViewModel`
-- **Layout:** split screen (`gh-auth`), with a photo on the left and the form on the right. On phones and tablets (below 992 px), the photo is hidden.
+- **Layout:** split screen (`login-page`), with a photo on the left and the form on the right. On phones and tablets (below 992 px), the photo is hidden.
 - **`enctype="multipart/form-data"`** on the form is **required** so the profile photo file is sent.
 - **Fields:**
   - Full name, Email, Phone, Address, Gender (select), Date of birth (`type="date"`), Profile photo (optional, with a round live preview), Bio (optional), Password, Confirm password.
@@ -253,7 +253,7 @@ The controller loads only the active bookings: `.Include(e => e.Bookings.Where(b
 
 | File | Model | What it draws | Used on |
 |---|---|---|---|
-| `_StatusTag.cshtml` | `Equipment` | The **paper tag** with one of three states: green "Available", rust "Back on 22 Dec" (booked) or grey "In maintenance". The tag shape, with its hole, is CSS (`.gh-tag`, `clip-path`) | Cards, details, delete, the Admin table |
+| `_StatusTag.cshtml` | `Equipment` | The **paper tag** with one of three states: green "Available", rust "Back on 22 Dec" (booked) or grey "In maintenance". The tag shape, with its hole, is CSS (`.status-tag`, `clip-path`) | Cards, details, delete, the Admin table |
 | `_Image.cshtml` | `Equipment` | The item photo (`loading="lazy"`, so it loads only when it scrolls into view). With no photo, it shows the **category icon** and "No photo yet" | Cards, details, delete |
 | `_Card.cshtml` | `Equipment` | One product card: photo + tag, category and brand, the name linking to Details, "With Sara for 2 days" if booked, and the price per day. Visitors see "Booked for 2 days", **without the name**, for privacy | Catalog, Landing, UserHome |
 | `_Filters.cshtml` | `List<Equipment>` | The filter bar: an "All" button, one button per category with its count, the search box, and "Showing X of Y items". The categories come from `ViewBag.Categories` | Catalog and the Admin Equipment page |
@@ -282,14 +282,14 @@ The controller loads only the active bookings: `.Include(e => e.Bookings.Where(b
 - **Action:** `Manage()`, Admin only. It loads the same data as the catalog.
 - **Top:** "11 items: 9 available, 1 booked, 1 in maintenance", and an "Add equipment" button.
 - **The same `_Filters` bar**, and the same JavaScript.
-- **A table** (`gh-table`) instead of cards: item (thumbnail, name, brand), category, price, status tag, **Booked by** (customer name, days and return date), and Edit/Delete icon buttons.
+- **A table** (`data-table`) instead of cards: item (thumbnail, name, brand), category, price, status tag, **Booked by** (customer name, days and return date), and Edit/Delete icon buttons.
   - The rows (`<tr>`) carry the same `data-category-id` and `data-search` as the catalog cards, so one JavaScript function works for both pages.
 - **On phones and tablets** (below 992 px), the CSS turns every row into a small card. `thead` is hidden, and each cell shows its column name from its `data-label`, for example `<td data-label="Price">`, through `td::before { content: attr(data-label) }`.
 
 ### `Details.cshtml`: one item and the check-out slip
 - **Action:** `Details(id)`. Anyone can open it. A wrong id shows `NotFound` (404).
-- **Left column:** a large photo with the tag, "About this item", and a spec list (`<dl class="gh-specs">`) with Category, Brand, Price and Discount.
-- **Right column: the check-out slip** (`#checkoutSlip`, styled like a paper receipt with a scalloped top edge, `.gh-slip`). What it shows depends on the item and the visitor:
+- **Left column:** a large photo with the tag, "About this item", and a spec list (`<dl class="item-specs">`) with Category, Brand, Price and Discount.
+- **Right column: the check-out slip** (`#checkoutSlip`, styled like a paper receipt with a scalloped top edge, `.booking-slip`). What it shows depends on the item and the visitor:
 
   | Situation | What the slip shows |
   |---|---|
@@ -353,8 +353,8 @@ The controller loads only the active bookings: `.Include(e => e.Bookings.Where(b
 ### `My.cshtml`: "My bookings" (User), `@model List<Booking>`
 - **Action:** `My()` loads only the current user's bookings (`b.UserId == the logged-in user's id`), newest first.
 - **Top:** "1 active, 2 ended." A booking is active when `EndDate > today`.
-- **A table** (`gh-table`): Item, From, Return by, Days, Total, Status, and a **Cancel booking** button for active bookings.
-- **The Status pill** is green "Active" (`gh-pill-active`) or grey "Ended" (`gh-pill-ended`).
+- **A table** (`data-table`): Item, From, Return by, Days, Total, Status, and a **Cancel booking** button for active bookings.
+- **The Status pill** is green "Active" (`booking-status-active`) or grey "Ended" (`booking-status-ended`).
 - **Cancel** is a small `<form method="post">` with `onsubmit="return confirm('...')"`, the browser's own "Are you sure?" box.
   - The controller checks that **the booking belongs to this user** and sets `EndDate = today`.
   - The row stays in the history, and the item becomes available.
@@ -408,13 +408,13 @@ The file is split into numbered sections. The main ideas:
 
 | What | How |
 |---|---|
-| **Colors** in one place | CSS variables at the top: `--gh-slate` (#1B2430, dark), `--gh-paper` (#F5F6F3, background), `--gh-yellow` (#FFC83D, main buttons), `--gh-green` (available), `--gh-rust` (booked or danger), `--gh-grey` (maintenance), `--gh-steel` (soft text). Change a color here and it changes everywhere |
+| **Colors** in one place | CSS variables at the top: `--color-slate` (#1B2430, dark), `--color-paper` (#F5F6F3, background), `--color-yellow` (#FFC83D, main buttons), `--color-green` (available), `--color-rust` (booked or danger), `--color-grey` (maintenance), `--color-steel` (soft text). Change a color here and it changes everywhere |
 | **Font** | Archivo, stored in `wwwroot/fonts/archivo-latin.woff2` with `@font-face`. Headings use a wider version of the same font (`font-stretch`) |
-| **Buttons** | `btn-gh` (yellow), `btn-gh-outline`, `btn-gh-dark`, `btn-gh-danger` and `btn-gh-danger-outline`. They are built on Bootstrap's `.btn` by setting Bootstrap's own variables (`--bs-btn-bg` …) |
-| **The status tag** (`gh-tag`) | A small paper luggage tag: `clip-path` cuts the pointed end, and a radial mask makes the hole. Its color class (`gh-tag-available`, `-booked`, `-maintenance`) matches the item's state |
-| **Cards** (`gh-card`) | Photo on top, info below, price at the bottom |
-| **The slip** (`gh-slip`) | A white receipt with a scalloped top edge made with `radial-gradient` |
-| **Tables** (`gh-table`) | Turn into stacked cards below 992 px, using `data-label` |
+| **Buttons** | `btn-yellow` (yellow), `btn-white`, `btn-darkblue`, `btn-red` and `btn-red-outline`. They are built on Bootstrap's `.btn` by setting Bootstrap's own variables (`--bs-btn-bg` …) |
+| **The status tag** (`status-tag`) | A small paper luggage tag: `clip-path` cuts the pointed end, and a radial mask makes the hole. Its color class (`status-available`, `-booked`, `-maintenance`) matches the item's state |
+| **Cards** (`item-card`) | Photo on top, info below, price at the bottom |
+| **The slip** (`booking-slip`) | A white receipt with a scalloped top edge made with `radial-gradient` |
+| **Tables** (`data-table`) | Turn into stacked cards below 992 px, using `data-label` |
 | **Responsive** | Bootstrap's grid (`col-12 col-sm-6 col-lg-4`) plus `@media` rules. The navbar folds into ☰ below 992 px |
 | **Accessibility** | Visible focus outlines, the "Skip to content" link, `aria-label` on icon-only buttons, `aria-live` on "Showing X of Y", and `prefers-reduced-motion` (turns animations off for people who ask for that) |
 | **`[hidden] { display: none !important; }`** | The last rule. When JavaScript sets `element.hidden = true`, the element always disappears, even if another rule gives it `display: flex` |
@@ -443,8 +443,8 @@ The other form checks (required fields, email format, phone pattern, matching pa
 |---|---|
 | The navbar or footer links | `Views/Shared/_Layout.cshtml` |
 | The photo, name or Log out at the top right | `Views/Shared/_LoginPartial.cshtml` |
-| How a product card looks | `Views/Equipment/_Card.cshtml`, and `.gh-card` in `site.css` |
-| The Available / Booked / Maintenance tag | `Views/Equipment/_StatusTag.cshtml`, and `.gh-tag` in `site.css` |
+| How a product card looks | `Views/Equipment/_Card.cshtml`, and `.item-card` in `site.css` |
+| The Available / Booked / Maintenance tag | `Views/Equipment/_StatusTag.cshtml`, and `.status-tag` in `site.css` |
 | The fields of the equipment form | `Views/Equipment/_Form.cshtml` + `ViewModels/EquipmentFormViewModel.cs` + `EquipmentController` (Create/Edit) |
 | A field on Register or Edit profile | The view + `RegisterViewModel` / `EditProfileViewModel` + `Models/ApplicationUser.cs` (then add a migration) |
 | The numbers on a home page | `HomeController` (where they are counted) + `ViewModels/HomeViewModels.cs` + the view |

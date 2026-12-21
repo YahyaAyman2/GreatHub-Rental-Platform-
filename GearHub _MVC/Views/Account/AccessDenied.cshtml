@@ -2,12 +2,12 @@
     ViewData["Title"] = "Access denied";
 }
 
-<div class="gh-error">
-    <span class="gh-tag gh-tag-booked"><i class="bi bi-lock-fill"></i>Staff only</span>
+<div class="error-box">
+    <span class="status-tag status-booked"><i class="bi bi-lock-fill"></i>Staff only</span>
     <h1>You don't have access to this page</h1>
     <p>This page is for GearHub admins. You can keep browsing the catalog or check your bookings.</p>
     <div class="d-flex flex-wrap justify-content-center gap-2">
-        <a asp-controller="Equipment" asp-action="Index" class="btn btn-gh">Browse the catalog</a>
-        <a asp-controller="Home" asp-action="Index" class="btn btn-gh-outline">Go to my home page</a>
+        <a asp-controller="Equipment" asp-action="Index" class="btn btn-yellow">Browse the catalog</a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-white">Go to my home page</a>
     </div>
 </div>

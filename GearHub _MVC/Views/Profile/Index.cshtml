@@ -9,32 +9,32 @@
     string Show(string? value) => string.IsNullOrWhiteSpace(value) ? "Not added yet" : value;
 }
 
-<div class="container gh-page">
+<div class="container page-content">
     <div class="row g-4">
         <div class="col-lg-4">
-            <div class="gh-profile-card">
-                <div class="gh-profile-head"></div>
-                <div class="gh-profile-body">
+            <div class="profile-card">
+                <div class="profile-card-top"></div>
+                <div class="profile-card-info">
                     <partial name="_ProfilePhoto" model="Model" />
                     <h1 class="h4 mt-3 mb-1">@Model.FullName</h1>
-                    <p class="gh-muted mb-2">@Model.Email</p>
-                    <span class="gh-role" style="background:@(isAdmin ? "var(--gh-slate)" : "var(--gh-yellow)");color:@(isAdmin ? "#fff" : "var(--gh-slate)")">@(isAdmin ? "Admin" : "Customer")</span>
+                    <p class="soft-text mb-2">@Model.Email</p>
+                    <span class="admin-label" style="background:@(isAdmin ? "var(--color-slate)" : "var(--color-yellow)");color:@(isAdmin ? "#fff" : "var(--color-slate)")">@(isAdmin ? "Admin" : "Customer")</span>
                     @if (!string.IsNullOrWhiteSpace(Model.Bio))
                     {
                         <p class="mt-3 mb-0 text-start">@Model.Bio</p>
                     }
                     <div class="d-grid gap-2 mt-4">
-                        <a asp-action="Edit" class="btn btn-gh"><i class="bi bi-pencil"></i>Edit profile</a>
-                        <a asp-action="ChangePassword" class="btn btn-gh-outline"><i class="bi bi-key"></i>Change password</a>
+                        <a asp-action="Edit" class="btn btn-yellow"><i class="bi bi-pencil"></i>Edit profile</a>
+                        <a asp-action="ChangePassword" class="btn btn-white"><i class="bi bi-key"></i>Change password</a>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="col-lg-8 d-flex flex-column gap-4">
-            <div class="gh-panel">
-                <h2 class="gh-panel-title">Personal details</h2>
-                <dl class="gh-specs">
+            <div class="white-box">
+                <h2 class="white-box-title">Personal details</h2>
+                <dl class="item-specs">
                     <dt>Phone number</dt><dd>@Show(Model.PhoneNumber)</dd>
                     <dt>Address</dt><dd>@Show(Model.Address)</dd>
                     <dt>Gender</dt><dd>@Show(Model.Gender)</dd>
@@ -42,37 +42,37 @@
                 </dl>
                 @if (string.IsNullOrWhiteSpace(Model.Address) || Model.DateOfBirth == null)
                 {
-                    <p class="gh-muted small mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>Some details are missing. <a asp-action="Edit">Add them now</a>.</p>
+                    <p class="soft-text small mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>Some details are missing. <a asp-action="Edit">Add them now</a>.</p>
                 }
             </div>
 
             @if (!isAdmin)
             {
-                <div class="gh-panel">
+                <div class="white-box">
                     <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h2 class="gh-panel-title mb-0">Recent bookings</h2>
+                        <h2 class="white-box-title mb-0">Recent bookings</h2>
                         <a asp-controller="Bookings" asp-action="My" class="small fw-semibold">See all</a>
                     </div>
                     @if (bookings.Count == 0)
                     {
-                        <p class="gh-muted mb-0">No bookings yet. <a asp-controller="Equipment" asp-action="Index">Browse the catalog</a>.</p>
+                        <p class="soft-text mb-0">No bookings yet. <a asp-controller="Equipment" asp-action="Index">Browse the catalog</a>.</p>
                     }
                     else
                     {
-                        <ul class="gh-list">
+                        <ul class="simple-list">
                             @foreach (var b in bookings)
                             {
                                 <li>
-                                    <div class="gh-item-cell" style="min-width:0">
-                                        @if (!string.IsNullOrEmpty(b.Equipment?.ImagePath)) { <img src="@b.Equipment.ImagePath" alt="" /> } else { <span class="gh-thumb-empty"></span> }
+                                    <div class="item-with-photo" style="min-width:0">
+                                        @if (!string.IsNullOrEmpty(b.Equipment?.ImagePath)) { <img src="@b.Equipment.ImagePath" alt="" /> } else { <span class="no-photo-box"></span> }
                                         <div>
                                             <a asp-controller="Equipment" asp-action="Details" asp-route-id="@b.EquipmentId">@b.Equipment?.Name</a>
-                                            <div class="gh-muted small">@b.Days day@(b.Days == 1 ? "" : "s"), return by @b.EndDate.ToString("d MMM yyyy")</div>
+                                            <div class="soft-text small">@b.Days day@(b.Days == 1 ? "" : "s"), return by @b.EndDate.ToString("d MMM yyyy")</div>
                                         </div>
                                     </div>
                                     <div class="text-end">
                                         <div class="fw-bold text-nowrap">@Pricing.Format(b.TotalPrice)</div>
-                                        @if (b.EndDate > today) { <span class="gh-pill gh-pill-active">Active</span> } else { <span class="gh-pill gh-pill-ended">Ended</span> }
+                                        @if (b.EndDate > today) { <span class="booking-status booking-status-active">Active</span> } else { <span class="booking-status booking-status-ended">Ended</span> }
                                     </div>
                                 </li>
                             }

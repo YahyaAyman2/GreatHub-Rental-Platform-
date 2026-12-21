@@ -5,22 +5,22 @@
 @{
     var categories = (List<Category>)ViewBag.Categories;
 }
-<div class="gh-filters" id="catalogFilters">
+<div class="filter-bar" id="catalogFilters">
     <div class="d-flex flex-column flex-md-row gap-3 align-items-md-center justify-content-between">
-        <div class="gh-chips" role="group" aria-label="Filter by category">
-            <button type="button" class="gh-chip" data-category-id="all" aria-pressed="true">All <span class="count">@Model.Count</span></button>
+        <div class="filter-buttons" role="group" aria-label="Filter by category">
+            <button type="button" class="filter-button" data-category-id="all" aria-pressed="true">All <span class="count">@Model.Count</span></button>
             @foreach (var c in categories)
             {
-                <button type="button" class="gh-chip" data-category-id="@c.Id" aria-pressed="false">
+                <button type="button" class="filter-button" data-category-id="@c.Id" aria-pressed="false">
                     <i class="bi @c.IconClass" aria-hidden="true"></i>@c.Name <span class="count">@Model.Count(e => e.CategoryId == c.Id)</span>
                 </button>
             }
         </div>
-        <div class="gh-search">
+        <div class="search-box">
             <i class="bi bi-search" aria-hidden="true"></i>
             <label for="catalogSearch" class="visually-hidden">Search equipment</label>
             <input id="catalogSearch" type="search" class="form-control" placeholder="Search by name or brand" autocomplete="off" />
         </div>
     </div>
-    <p class="gh-muted small mt-2 mb-0" id="catalogCount" aria-live="polite">Showing @Model.Count of @Model.Count items</p>
+    <p class="soft-text small mt-2 mb-0" id="catalogCount" aria-live="polite">Showing @Model.Count of @Model.Count items</p>
 </div>

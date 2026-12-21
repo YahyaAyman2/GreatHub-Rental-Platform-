@@ -14,7 +14,7 @@ function Check($name, $ok) { "{0,-55} {1}" -f $name, $(if ($ok) { "PASS" } else 
 $admin = New-Object Microsoft.PowerShell.Commands.WebRequestSession
 $r = Post-Form $admin "/Account/Login" @{ Email = $cfg.SeedAdmin.Email; Password = $cfg.SeedAdmin.Password; RememberMe = "false" }
 Check "Admin login shows Admin homepage" ($r.Content -match 'Good to see you,')
-Check "Navbar shows Admin badge" ($r.Content -match 'class="gh-role">Admin')
+Check "Navbar shows Admin badge" ($r.Content -match 'class="admin-label">Admin')
 
 # 2. Wrong password
 $anon = New-Object Microsoft.PowerShell.Commands.WebRequestSession

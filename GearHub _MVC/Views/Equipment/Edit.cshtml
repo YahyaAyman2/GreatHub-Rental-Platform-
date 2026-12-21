@@ -3,9 +3,9 @@
     ViewData["Title"] = "Edit " + Model.Name;
 }
 
-<div class="container gh-page pt-4">
-    <a asp-action="Details" asp-route-id="@Model.Id" class="gh-back"><i class="bi bi-arrow-left"></i>Back to the item</a>
-    <div class="gh-page-head">
+<div class="container page-content pt-4">
+    <a asp-action="Details" asp-route-id="@Model.Id" class="back-link"><i class="bi bi-arrow-left"></i>Back to the item</a>
+    <div class="page-header">
         <div>
             <h1>Edit equipment</h1>
             <p>Changes show in the catalog right away. Existing bookings keep their price.</p>
@@ -16,8 +16,8 @@
         <input type="hidden" asp-for="Id" />
         <partial name="_Form" model="Model" />
         <div class="d-flex gap-2 mt-4">
-            <button type="submit" class="btn btn-gh"><i class="bi bi-check2"></i>Save changes</button>
-            <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-gh-outline">Cancel</a>
+            <button type="submit" class="btn btn-yellow"><i class="bi bi-check2"></i>Save changes</button>
+            <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-white">Cancel</a>
         </div>
     </form>
 </div>

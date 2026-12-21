@@ -3,19 +3,19 @@
     ViewData["Title"] = "Log in";
 }
 
-<div class="gh-auth">
-    <div class="gh-auth-photo">
+<div class="login-page">
+    <div class="login-photo-side">
         <img src="~/images/site/auth-gear.jpg" alt="" />
-        <div class="gh-auth-quote">
+        <div class="login-photo-text">
             <h2>Good to have you back.</h2>
             <p>Your bookings, return dates and the full catalog are one step away.</p>
         </div>
     </div>
 
-    <div class="gh-auth-form">
+    <div class="login-form-side">
         <div>
             <h1 class="mb-2">Log in</h1>
-            <p class="gh-muted mb-4">New to GearHub? <a asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">Create an account</a></p>
+            <p class="soft-text mb-4">New to GearHub? <a asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">Create an account</a></p>
 
             <form asp-action="Login" method="post" novalidate>
                 @* Errors that belong to no single field, e.g. "Invalid email or password." *@
@@ -41,7 +41,7 @@
                     <label asp-for="RememberMe" class="form-check-label"></label>
                 </div>
 
-                <button type="submit" class="btn btn-gh w-100 btn-lg">Log in</button>
+                <button type="submit" class="btn btn-yellow w-100 btn-lg">Log in</button>
             </form>
         </div>
     </div>

@@ -5,8 +5,8 @@
     var activeCount = Model.Count(b => b.EndDate > today);
 }
 
-<div class="container gh-page">
-    <div class="gh-page-head">
+<div class="container page-content">
+    <div class="page-header">
         <div>
             <h1>All bookings</h1>
             <p>@Model.Count booking@(Model.Count == 1 ? "" : "s"), @activeCount active right now.</p>
@@ -15,7 +15,7 @@
 
     @if (Model.Count == 0)
     {
-        <div class="gh-empty">
+        <div class="empty-box">
             <i class="bi bi-receipt"></i>
             <h2>No bookings yet</h2>
             <p>When customers book equipment, every booking shows here.</p>
@@ -23,8 +23,8 @@
     }
     else
     {
-        <div class="gh-table-wrap">
-            <table class="gh-table">
+        <div class="data-table-box">
+            <table class="data-table">
                 <thead>
                     <tr><th>Item</th><th>Customer</th><th>From</th><th>Return by</th><th>Days</th><th>Total</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr>
                 </thead>
@@ -33,16 +33,16 @@
                     {
                         var isActive = b.EndDate > today;
                         <tr>
-                            <td class="gh-td-item">
-                                <div class="gh-item-cell">
-                                    @if (!string.IsNullOrEmpty(b.Equipment?.ImagePath)) { <img src="@b.Equipment.ImagePath" alt="" /> } else { <span class="gh-thumb-empty"></span> }
+                            <td class="item-column">
+                                <div class="item-with-photo">
+                                    @if (!string.IsNullOrEmpty(b.Equipment?.ImagePath)) { <img src="@b.Equipment.ImagePath" alt="" /> } else { <span class="no-photo-box"></span> }
                                     <a asp-controller="Equipment" asp-action="Details" asp-route-id="@b.EquipmentId">@b.Equipment?.Name</a>
                                 </div>
                             </td>
                             <td data-label="Customer">
                                 <div>
                                     <div>@b.User?.FullName</div>
-                                    <div class="gh-muted small">@b.User?.Email@(string.IsNullOrEmpty(b.User?.PhoneNumber) ? "" : ", " + b.User.PhoneNumber)</div>
+                                    <div class="soft-text small">@b.User?.Email@(string.IsNullOrEmpty(b.User?.PhoneNumber) ? "" : ", " + b.User.PhoneNumber)</div>
                                 </div>
                             </td>
                             <td data-label="From">@b.StartDate.ToString("d MMM yyyy")</td>
@@ -50,15 +50,15 @@
                             <td data-label="Days">@b.Days</td>
                             <td data-label="Total" class="fw-bold text-nowrap">@Pricing.Format(b.TotalPrice)</td>
                             <td data-label="Status">
-                                @if (isActive) { <span class="gh-pill gh-pill-active">Active</span> }
-                                else { <span class="gh-pill gh-pill-ended">Ended</span> }
+                                @if (isActive) { <span class="booking-status booking-status-active">Active</span> }
+                                else { <span class="booking-status booking-status-ended">Ended</span> }
                             </td>
-                            <td class="gh-td-actions text-end">
+                            <td class="buttons-column text-end">
                                 @if (isActive)
                                 {
                                     <form asp-action="End" asp-route-id="@b.Id" method="post"
                                           onsubmit="return confirm('End this booking now? The item becomes available again today.');">
-                                        <button type="submit" class="btn btn-gh-danger-outline btn-sm">End now</button>
+                                        <button type="submit" class="btn btn-red-outline btn-sm">End now</button>
                                     </form>
                                 }
                             </td>

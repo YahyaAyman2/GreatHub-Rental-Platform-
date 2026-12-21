@@ -70,7 +70,7 @@ r = post(s, "/Profile/Edit", {"FullName": "Mona Edited", "PhoneNumber": "0129876
          files={"ProfileImage": ("new.png", PNG, "image/png")})
 photo2 = sql(f"SELECT ISNULL(ProfileImagePath,'NULL') FROM AspNetUsers WHERE Email='{email}'")[0]
 r = s.get(BASE + "/Profile")
-check("User navbar: photo (links to profile) next to first name only", 'class="gh-avatar-link"' in r.text and re.search(r'class="gh-avatar-link"[^>]*href="/Profile"', r.text) is not None and re.search(r'<img src="' + re.escape(photo2) + r'" alt="" class="nav-avatar" />\s*</a>\s*Mona\s*</span>', r.text) is not None and "Mona Edited</span>" not in r.text)
+check("User navbar: photo (links to profile) next to first name only", 'class="profile-photo-link"' in r.text and re.search(r'class="profile-photo-link"[^>]*href="/Profile"', r.text) is not None and re.search(r'<img src="' + re.escape(photo2) + r'" alt="" class="navbar-photo" />\s*</a>\s*Mona\s*</span>', r.text) is not None and "Mona Edited</span>" not in r.text)
 check("Edit uploads a new photo", photo2.startswith("/uploads/profiles/") and os.path.exists(disk(photo2)))
 
 # Change password
@@ -88,7 +88,7 @@ a = requests.Session()
 post(a, "/Account/Login", {"Email": cfg["Email"], "Password": cfg["Password"], "RememberMe": "false"})
 r = a.get(BASE + "/Profile")
 check("Admin profile page works (no bookings section)", r.status_code == 200 and "01023192171" in r.text and "Recent bookings" not in r.text)
-check("Admin navbar: My profile link + initial + first name only", ">My profile</a>" in r.text and re.search(r'nav-avatar-initial"[^>]*>G</span>\s*</a>\s*GearHub\s*<span class="gh-role">Admin', r.text) is not None)
+check("Admin navbar: My profile link + initial + first name only", ">My profile</a>" in r.text and re.search(r'navbar-photo-letter"[^>]*>G</span>\s*</a>\s*GearHub\s*<span class="admin-label">Admin', r.text) is not None)
 
 # Cleanup
 for p in sql(f"SELECT ProfileImagePath FROM AspNetUsers WHERE Email='{email}' AND ProfileImagePath IS NOT NULL"):

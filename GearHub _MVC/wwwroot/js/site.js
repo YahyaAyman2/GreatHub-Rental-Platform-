@@ -30,7 +30,7 @@ function setUpCatalogFilters() {
     var grid = document.getElementById("catalogGrid");
     if (!filters || !grid) return; // not on this page
 
-    var chips = filters.querySelectorAll(".gh-chip");
+    var chips = filters.querySelectorAll(".filter-button");
     var searchBox = document.getElementById("catalogSearch");
     var countText = document.getElementById("catalogCount");
     var noResults = document.getElementById("catalogNoResults");
@@ -57,7 +57,7 @@ function setUpCatalogFilters() {
         noResults.hidden = shown > 0;
 
         // On the Admin page the items are table rows: hide the empty table too.
-        var table = grid.closest(".gh-table-wrap");
+        var table = grid.closest(".data-table-box");
         if (table) table.hidden = shown === 0;
     }
 
@@ -89,7 +89,7 @@ function setUpCatalogFilters() {
     // A link like /Equipment?category=2 (the category tiles on the home page)
     // opens the catalog with that category already selected.
     var categoryFromLink = new URLSearchParams(window.location.search).get("category");
-    var chipExists = categoryFromLink && filters.querySelector('.gh-chip[data-category-id="' + categoryFromLink + '"]');
+    var chipExists = categoryFromLink && filters.querySelector('.filter-button[data-category-id="' + categoryFromLink + '"]');
     selectCategory(chipExists ? categoryFromLink : "all");
 }
 

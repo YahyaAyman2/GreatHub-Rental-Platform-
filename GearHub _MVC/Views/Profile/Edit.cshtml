@@ -3,11 +3,11 @@
     ViewData["Title"] = "Edit profile";
 }
 
-<div class="container gh-page" style="max-width:760px">
-    <a asp-action="Index" class="gh-back"><i class="bi bi-arrow-left"></i>Back to my profile</a>
+<div class="container page-content" style="max-width:760px">
+    <a asp-action="Index" class="back-link"><i class="bi bi-arrow-left"></i>Back to my profile</a>
     <h1 class="mb-2">Edit profile</h1>
-    <p class="gh-muted mb-4">Keep your details up to date so we can reach you about your bookings.</p>
-    <div class="gh-panel">
+    <p class="soft-text mb-4">Keep your details up to date so we can reach you about your bookings.</p>
+    <div class="white-box">
 
         <form asp-action="Edit" method="post" enctype="multipart/form-data" novalidate>
             <div asp-validation-summary="ModelOnly" role="alert"></div>
@@ -61,7 +61,7 @@
                 }
                 <div class="d-flex align-items-center gap-3">
                     @* site.js shows the picked photo here. *@
-                    <div class="gh-photo-preview" id="profilePreview" data-hide-when-empty="true" hidden></div>
+                    <div class="round-photo-preview" id="profilePreview" data-hide-when-empty="true" hidden></div>
                     <input asp-for="ProfileImage" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp" data-preview="profilePreview" />
                 </div>
                 <div class="form-text">JPG, PNG or WEBP, up to 2 MB.</div>
@@ -75,8 +75,8 @@
             </div>
 
             <div class="d-flex gap-2">
-                <button type="submit" class="btn btn-gh">Save changes</button>
-                <a asp-action="Index" class="btn btn-gh-outline">Cancel</a>
+                <button type="submit" class="btn btn-yellow">Save changes</button>
+                <a asp-action="Index" class="btn btn-white">Cancel</a>
             </div>
         </form>
     </div>

@@ -3,19 +3,19 @@
     ViewData["Title"] = "Create an account";
 }
 
-<div class="gh-auth">
-    <div class="gh-auth-photo">
+<div class="login-page">
+    <div class="login-photo-side">
         <img src="~/images/site/auth-gear.jpg" alt="" />
-        <div class="gh-auth-quote">
+        <div class="login-photo-text">
             <h2>Rent the gear, skip the price tag.</h2>
             <p>Cameras, laptops, projectors and outdoor gear by the day, with the total shown before you book.</p>
         </div>
     </div>
 
-    <div class="gh-auth-form wide">
+    <div class="login-form-side wide">
         <div>
             <h1 class="mb-2">Create your account</h1>
-            <p class="gh-muted mb-4">Already have one? <a asp-action="Login">Log in</a></p>
+            <p class="soft-text mb-4">Already have one? <a asp-action="Login">Log in</a></p>
 
             @* enctype="multipart/form-data" is needed so the photo file is sent *@
             <form asp-action="Register" method="post" enctype="multipart/form-data" novalidate>
@@ -64,7 +64,7 @@
                         <label asp-for="ProfileImage" class="form-label"></label>
                         <div class="d-flex align-items-center gap-3">
                             @* site.js shows the picked photo here. *@
-                            <div class="gh-photo-preview" id="profilePreview" data-hide-when-empty="true" hidden></div>
+                            <div class="round-photo-preview" id="profilePreview" data-hide-when-empty="true" hidden></div>
                             <input asp-for="ProfileImage" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp" data-preview="profilePreview" />
                         </div>
                         <div class="form-text">JPG, PNG or WEBP, up to 2 MB.</div>
@@ -90,7 +90,7 @@
                     </div>
                 </div>
 
-                <button type="submit" class="btn btn-gh w-100 btn-lg">Create account</button>
+                <button type="submit" class="btn btn-yellow w-100 btn-lg">Create account</button>
             </form>
         </div>
     </div>

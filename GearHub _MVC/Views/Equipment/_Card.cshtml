@@ -5,28 +5,28 @@
     var isAdmin = User.IsInRole("Admin");
     var booking = Model.ActiveBooking;
 }
-<article class="gh-card">
-    <div class="gh-card-media">
-        <div class="gh-tag-pin"><partial name="~/Views/Equipment/_StatusTag.cshtml" model="Model" /></div>
+<article class="item-card">
+    <div class="item-card-photo">
+        <div class="status-tag-corner"><partial name="~/Views/Equipment/_StatusTag.cshtml" model="Model" /></div>
         <partial name="~/Views/Equipment/_Image.cshtml" model="Model" />
     </div>
-    <div class="gh-card-body">
-        <div class="gh-card-meta">@Model.Category?.Name@(string.IsNullOrEmpty(Model.Brand) ? "" : ", " + Model.Brand)</div>
-        <h3 class="gh-card-title">
+    <div class="item-card-info">
+        <div class="item-card-category">@Model.Category?.Name@(string.IsNullOrEmpty(Model.Brand) ? "" : ", " + Model.Brand)</div>
+        <h3 class="item-card-name">
             <a asp-controller="Equipment" asp-action="Details" asp-route-id="@Model.Id">@Model.Name</a>
         </h3>
         @if (booking?.User != null)
         {
             @* Logged-in people see who has it. Visitors only see that it is booked (privacy). *@
-            <div class="gh-card-holder">@(User.Identity?.IsAuthenticated == true ? "With " + booking.User.FullName.Split(' ')[0] : "Booked") for @booking.Days day@(booking.Days == 1 ? "" : "s")</div>
+            <div class="item-card-booked-by">@(User.Identity?.IsAuthenticated == true ? "With " + booking.User.FullName.Split(' ')[0] : "Booked") for @booking.Days day@(booking.Days == 1 ? "" : "s")</div>
         }
-        <div class="gh-card-foot">
-            <div class="gh-price">@Pricing.Format(Model.PricePerDay) <small>/ day</small></div>
+        <div class="item-card-bottom">
+            <div class="price">@Pricing.Format(Model.PricePerDay) <small>/ day</small></div>
             @if (isAdmin)
             {
-                <div class="gh-card-actions">
-                    <a class="gh-icon-btn" asp-controller="Equipment" asp-action="Edit" asp-route-id="@Model.Id" title="Edit @Model.Name" aria-label="Edit @Model.Name"><i class="bi bi-pencil"></i></a>
-                    <a class="gh-icon-btn danger" asp-controller="Equipment" asp-action="Delete" asp-route-id="@Model.Id" title="Delete @Model.Name" aria-label="Delete @Model.Name"><i class="bi bi-trash3"></i></a>
+                <div class="item-card-buttons">
+                    <a class="icon-button" asp-controller="Equipment" asp-action="Edit" asp-route-id="@Model.Id" title="Edit @Model.Name" aria-label="Edit @Model.Name"><i class="bi bi-pencil"></i></a>
+                    <a class="icon-button danger" asp-controller="Equipment" asp-action="Delete" asp-route-id="@Model.Id" title="Delete @Model.Name" aria-label="Delete @Model.Name"><i class="bi bi-trash3"></i></a>
                 </div>
             }
         </div>

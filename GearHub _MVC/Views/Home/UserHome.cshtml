@@ -4,13 +4,13 @@
     var today = DateTime.Today;
 }
 
-<div class="container gh-page">
-    <div class="gh-page-head">
+<div class="container page-content">
+    <div class="page-header">
         <div>
             <h1>Welcome back, @Model.FirstName</h1>
             <p>@(Model.ActiveBookings.Count == 0 ? "You have nothing out right now." : $"You have {Model.ActiveBookings.Count} item{(Model.ActiveBookings.Count == 1 ? "" : "s")} out.")</p>
         </div>
-        <a asp-controller="Equipment" asp-action="Index" class="btn btn-gh"><i class="bi bi-grid"></i>Browse the catalog</a>
+        <a asp-controller="Equipment" asp-action="Index" class="btn btn-yellow"><i class="bi bi-grid"></i>Browse the catalog</a>
     </div>
 
     @* ---------- Active bookings ---------- *@
@@ -18,11 +18,11 @@
         <h2 class="h5 mb-3">Your active bookings</h2>
         @if (Model.ActiveBookings.Count == 0)
         {
-            <div class="gh-empty py-4">
+            <div class="empty-box py-4">
                 <i class="bi bi-bag"></i>
                 <h2>No active bookings</h2>
                 <p>Book an item and it will show here with its return date.</p>
-                <a asp-controller="Equipment" asp-action="Index" class="btn btn-gh-outline">Find something to rent</a>
+                <a asp-controller="Equipment" asp-action="Index" class="btn btn-white">Find something to rent</a>
             </div>
         }
         else
@@ -32,20 +32,20 @@
                 {
                     var daysLeft = (b.EndDate - today).Days;
                     <div class="col-md-6">
-                        <div class="gh-mini-slip">
+                        <div class="booking-mini-card">
                             @if (!string.IsNullOrEmpty(b.Equipment?.ImagePath))
                             {
                                 <img src="@b.Equipment.ImagePath" alt="" />
                             }
                             else
                             {
-                                <span class="gh-thumb-empty"></span>
+                                <span class="no-photo-box"></span>
                             }
                             <div class="flex-fill">
                                 <a class="fw-bold text-decoration-none" asp-controller="Equipment" asp-action="Details" asp-route-id="@b.EquipmentId">@b.Equipment?.Name</a>
-                                <div class="gh-muted small">Return by @b.EndDate.ToString("ddd, d MMM"), @Pricing.Format(b.TotalPrice)</div>
+                                <div class="soft-text small">Return by @b.EndDate.ToString("ddd, d MMM"), @Pricing.Format(b.TotalPrice)</div>
                             </div>
-                            <span class="gh-days-left @(daysLeft <= 1 ? "soon" : "")">@daysLeft day@(daysLeft == 1 ? "" : "s") left</span>
+                            <span class="days-left @(daysLeft <= 1 ? "soon" : "")">@daysLeft day@(daysLeft == 1 ? "" : "s") left</span>
                         </div>
                     </div>
                 }
@@ -60,8 +60,8 @@
             @foreach (var c in Model.Categories)
             {
                 <div class="col-sm-6 col-lg">
-                    <a class="gh-cat" asp-controller="Equipment" asp-action="Index" asp-route-category="@c.Category.Id">
-                        <span class="gh-cat-icon"><i class="bi @c.Category.IconClass" aria-hidden="true"></i></span>
+                    <a class="category-tile" asp-controller="Equipment" asp-action="Index" asp-route-category="@c.Category.Id">
+                        <span class="category-tile-icon"><i class="bi @c.Category.IconClass" aria-hidden="true"></i></span>
                         <span>
                             <strong>@c.Category.Name</strong>
                             <span>@c.AvailableCount of @c.TotalCount available</span>
@@ -80,7 +80,7 @@
         </div>
         @if (Model.AvailableItems.Count == 0)
         {
-            <p class="gh-muted">Everything is booked right now. Check back soon.</p>
+            <p class="soft-text">Everything is booked right now. Check back soon.</p>
         }
         else
         {

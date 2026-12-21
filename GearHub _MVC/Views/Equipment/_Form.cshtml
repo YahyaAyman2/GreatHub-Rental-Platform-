@@ -5,8 +5,8 @@
 
 <div class="row g-4">
     <div class="col-lg-7">
-        <div class="gh-panel">
-            <h2 class="gh-panel-title">Item details</h2>
+        <div class="white-box">
+            <h2 class="white-box-title">Item details</h2>
 
             <div class="mb-3">
                 <label asp-for="Name" class="form-label"></label>
@@ -49,10 +49,10 @@
     </div>
 
     <div class="col-lg-5">
-        <div class="gh-panel">
-            <h2 class="gh-panel-title">Photo</h2>
+        <div class="white-box">
+            <h2 class="white-box-title">Photo</h2>
             @* site.js shows the picked photo here before the form is sent. *@
-            <div class="gh-upload-preview mb-3" id="imagePreview">
+            <div class="photo-preview-box mb-3" id="imagePreview">
                 @if (!string.IsNullOrEmpty(Model.ExistingImagePath))
                 {
                     <img src="@Model.ExistingImagePath" alt="Current photo" />

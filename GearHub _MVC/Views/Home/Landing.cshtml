@@ -4,24 +4,24 @@
 }
 
 @* ---------- Hero: the gear laid out on the counter ---------- *@
-<section class="gh-hero">
+<section class="hero">
     <div class="container">
-        <div class="gh-hero-grid">
-            <div class="gh-hero-text">
+        <div class="hero-layout">
+            <div class="hero-text">
                 <h1>Cameras, laptops and gear, rented by the day.</h1>
                 <p class="lead">Pick what you need, choose how many days, and see the total before you book. Prices in EGP, 10% off a week or more.</p>
                 <div class="d-flex flex-wrap gap-2">
-                    <a asp-controller="Equipment" asp-action="Index" class="btn btn-gh btn-lg">Browse the catalog</a>
+                    <a asp-controller="Equipment" asp-action="Index" class="btn btn-yellow btn-lg">Browse the catalog</a>
                     <a asp-controller="Account" asp-action="Register" class="btn btn-lg" style="--bs-btn-color:#fff;--bs-btn-border-color:#475468;--bs-btn-hover-color:#fff;--bs-btn-hover-border-color:#fff">Create a free account</a>
                 </div>
                 @* Real numbers from the database *@
-                <div class="gh-hero-facts">
+                <div class="hero-numbers">
                     <div><strong>@Model.TotalItems</strong>items to rent</div>
                     <div><strong>@Model.AvailableNow</strong>available today</div>
                     <div><strong>@Pricing.Format(Model.LowestPrice)</strong>lowest daily price</div>
                 </div>
             </div>
-            <div class="gh-hero-photo">
+            <div class="hero-photo">
                 <img src="~/images/site/hero-gear.jpg" alt="Cameras, lenses, lights, microphones and a tripod laid out on the floor" />
             </div>
         </div>
@@ -29,9 +29,9 @@
 </section>
 
 @* ---------- Categories with live availability ---------- *@
-<section class="gh-section">
+<section class="page-section">
     <div class="container">
-        <div class="gh-section-head">
+        <div class="section-header">
             <h2>What you can rent</h2>
             <p>Live counts, updated as items are added, booked and returned.</p>
         </div>
@@ -39,8 +39,8 @@
             @foreach (var c in Model.Categories)
             {
                 <div class="col-sm-6 col-lg">
-                    <a class="gh-cat" asp-controller="Equipment" asp-action="Index" asp-route-category="@c.Category.Id">
-                        <span class="gh-cat-icon"><i class="bi @c.Category.IconClass" aria-hidden="true"></i></span>
+                    <a class="category-tile" asp-controller="Equipment" asp-action="Index" asp-route-category="@c.Category.Id">
+                        <span class="category-tile-icon"><i class="bi @c.Category.IconClass" aria-hidden="true"></i></span>
                         <span>
                             <strong>@c.Category.Name</strong>
                             <span>@c.AvailableCount of @c.TotalCount available</span>
@@ -53,21 +53,21 @@
 </section>
 
 @* ---------- How renting works (a real sequence, so the steps are numbered) ---------- *@
-<section class="gh-section pt-0">
+<section class="page-section pt-0">
     <div class="container">
-        <div class="gh-section-head">
+        <div class="section-header">
             <h2>How renting works</h2>
         </div>
-        <div class="gh-steps">
-            <div class="gh-step">
+        <div class="how-steps">
+            <div class="how-step">
                 <h3>Create your account</h3>
                 <p>Sign up with your name, phone and address. It takes a minute.</p>
             </div>
-            <div class="gh-step">
+            <div class="how-step">
                 <h3>Book for 1 to 30 days</h3>
                 <p>Choose the number of days and see the exact total. A week or more gets 10% off.</p>
             </div>
-            <div class="gh-step">
+            <div class="how-step">
                 <h3>Return it on the end date</h3>
                 <p>Your booking shows the return date. Plans changed? Cancel from My bookings.</p>
             </div>
@@ -78,9 +78,9 @@
 @* ---------- A few items available right now ---------- *@
 @if (Model.AvailableItems.Count > 0)
 {
-    <section class="gh-section pt-0">
+    <section class="page-section pt-0">
         <div class="container">
-            <div class="gh-section-head d-flex flex-wrap justify-content-between align-items-end gap-2">
+            <div class="section-header d-flex flex-wrap justify-content-between align-items-end gap-2">
                 <div>
                     <h2>Available today</h2>
                     <p>Browse freely. You only need an account to book.</p>
@@ -97,11 +97,11 @@
     </section>
 }
 
-<section class="gh-section pt-0">
+<section class="page-section pt-0">
     <div class="container">
-        <div class="gh-cta">
+        <div class="signup-band">
             <h2>Your next shoot, trip or presentation starts here.</h2>
-            <a asp-controller="Account" asp-action="Register" class="btn btn-gh-dark btn-lg">Create a free account</a>
+            <a asp-controller="Account" asp-action="Register" class="btn btn-darkblue btn-lg">Create a free account</a>
         </div>
     </div>
 </section>
