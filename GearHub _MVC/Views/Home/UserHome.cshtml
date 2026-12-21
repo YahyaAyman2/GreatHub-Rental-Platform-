@@ -1,0 +1,95 @@
+@model UserHomeViewModel
+@{
+    ViewData["Title"] = "Home";
+    var today = DateTime.Today;
+}
+
+<div class="container gh-page">
+    <div class="gh-page-head">
+        <div>
+            <h1>Welcome back, @Model.FirstName</h1>
+            <p>@(Model.ActiveBookings.Count == 0 ? "You have nothing out right now." : $"You have {Model.ActiveBookings.Count} item{(Model.ActiveBookings.Count == 1 ? "" : "s")} out.")</p>
+        </div>
+        <a asp-controller="Equipment" asp-action="Index" class="btn btn-gh"><i class="bi bi-grid"></i>Browse the catalog</a>
+    </div>
+
+    @* ---------- Active bookings ---------- *@
+    <section class="mb-5">
+        <h2 class="h5 mb-3">Your active bookings</h2>
+        @if (Model.ActiveBookings.Count == 0)
+        {
+            <div class="gh-empty py-4">
+                <i class="bi bi-bag"></i>
+                <h2>No active bookings</h2>
+                <p>Book an item and it will show here with its return date.</p>
+                <a asp-controller="Equipment" asp-action="Index" class="btn btn-gh-outline">Find something to rent</a>
+            </div>
+        }
+        else
+        {
+            <div class="row g-3">
+                @foreach (var b in Model.ActiveBookings)
+                {
+                    var daysLeft = (b.EndDate - today).Days;
+                    <div class="col-md-6">
+                        <div class="gh-mini-slip">
+                            @if (!string.IsNullOrEmpty(b.Equipment?.ImagePath))
+                            {
+                                <img src="@b.Equipment.ImagePath" alt="" />
+                            }
+                            else
+                            {
+                                <span class="gh-thumb-empty"></span>
+                            }
+                            <div class="flex-fill">
+                                <a class="fw-bold text-decoration-none" asp-controller="Equipment" asp-action="Details" asp-route-id="@b.EquipmentId">@b.Equipment?.Name</a>
+                                <div class="gh-muted small">Return by @b.EndDate.ToString("ddd, d MMM"), @Pricing.Format(b.TotalPrice)</div>
+                            </div>
+                            <span class="gh-days-left @(daysLeft <= 1 ? "soon" : "")">@daysLeft day@(daysLeft == 1 ? "" : "s") left</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </section>
+
+    @* ---------- Categories ---------- *@
+    <section class="mb-5">
+        <h2 class="h5 mb-3">Browse by category</h2>
+        <div class="row g-3">
+            @foreach (var c in Model.Categories)
+            {
+                <div class="col-sm-6 col-lg">
+                    <a class="gh-cat" asp-controller="Equipment" asp-action="Index" asp-route-category="@c.Category.Id">
+                        <span class="gh-cat-icon"><i class="bi @c.Category.IconClass" aria-hidden="true"></i></span>
+                        <span>
+                            <strong>@c.Category.Name</strong>
+                            <span>@c.AvailableCount of @c.TotalCount available</span>
+                        </span>
+                    </a>
+                </div>
+            }
+        </div>
+    </section>
+
+    @* ---------- Available now ---------- *@
+    <section>
+        <div class="d-flex justify-content-between align-items-end mb-3">
+            <h2 class="h5 mb-0">Available today</h2>
+            <a asp-controller="Equipment" asp-action="Index" class="small fw-semibold">See all equipment</a>
+        </div>
+        @if (Model.AvailableItems.Count == 0)
+        {
+            <p class="gh-muted">Everything is booked right now. Check back soon.</p>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var item in Model.AvailableItems)
+                {
+                    <div class="col-12 col-sm-6 col-lg-3"><partial name="~/Views/Equipment/_Card.cshtml" model="item" /></div>
+                }
+            </div>
+        }
+    </section>
+</div>

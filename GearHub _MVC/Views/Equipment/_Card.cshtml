@@ -1,0 +1,34 @@
+@model Equipment
+@* One equipment card. Used on the catalog, the landing page and the user home page.
+   data-* attributes are read by the catalog filter JavaScript (Stage 6). *@
+@{
+    var isAdmin = User.IsInRole("Admin");
+    var booking = Model.ActiveBooking;
+}
+<article class="gh-card">
+    <div class="gh-card-media">
+        <div class="gh-tag-pin"><partial name="~/Views/Equipment/_StatusTag.cshtml" model="Model" /></div>
+        <partial name="~/Views/Equipment/_Image.cshtml" model="Model" />
+    </div>
+    <div class="gh-card-body">
+        <div class="gh-card-meta">@Model.Category?.Name@(string.IsNullOrEmpty(Model.Brand) ? "" : ", " + Model.Brand)</div>
+        <h3 class="gh-card-title">
+            <a asp-controller="Equipment" asp-action="Details" asp-route-id="@Model.Id">@Model.Name</a>
+        </h3>
+        @if (booking?.User != null)
+        {
+            @* Logged-in people see who has it. Visitors only see that it is booked (privacy). *@
+            <div class="gh-card-holder">@(User.Identity?.IsAuthenticated == true ? "With " + booking.User.FullName.Split(' ')[0] : "Booked") for @booking.Days day@(booking.Days == 1 ? "" : "s")</div>
+        }
+        <div class="gh-card-foot">
+            <div class="gh-price">@Pricing.Format(Model.PricePerDay) <small>/ day</small></div>
+            @if (isAdmin)
+            {
+                <div class="gh-card-actions">
+                    <a class="gh-icon-btn" asp-controller="Equipment" asp-action="Edit" asp-route-id="@Model.Id" title="Edit @Model.Name" aria-label="Edit @Model.Name"><i class="bi bi-pencil"></i></a>
+                    <a class="gh-icon-btn danger" asp-controller="Equipment" asp-action="Delete" asp-route-id="@Model.Id" title="Delete @Model.Name" aria-label="Delete @Model.Name"><i class="bi bi-trash3"></i></a>
+                </div>
+            }
+        </div>
+    </div>
+</article>

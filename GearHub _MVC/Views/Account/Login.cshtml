@@ -1,0 +1,52 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<div class="gh-auth">
+    <div class="gh-auth-photo">
+        <img src="~/images/site/auth-gear.jpg" alt="" />
+        <div class="gh-auth-quote">
+            <h2>Good to have you back.</h2>
+            <p>Your bookings, return dates and the full catalog are one step away.</p>
+        </div>
+    </div>
+
+    <div class="gh-auth-form">
+        <div>
+            <h1 class="mb-2">Log in</h1>
+            <p class="gh-muted mb-4">New to GearHub? <a asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">Create an account</a></p>
+
+            <form asp-action="Login" method="post" novalidate>
+                @* Errors that belong to no single field, e.g. "Invalid email or password." *@
+                <div asp-validation-summary="ModelOnly" role="alert"></div>
+
+                @* Keep the page the user wanted, so we can send them there after login *@
+                <input asp-for="ReturnUrl" type="hidden" />
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="email" placeholder="you@example.com" />
+                    <span asp-validation-for="Email"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                    <span asp-validation-for="Password"></span>
+                </div>
+
+                <div class="form-check mb-4">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label asp-for="RememberMe" class="form-check-label"></label>
+                </div>
+
+                <button type="submit" class="btn btn-gh w-100 btn-lg">Log in</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

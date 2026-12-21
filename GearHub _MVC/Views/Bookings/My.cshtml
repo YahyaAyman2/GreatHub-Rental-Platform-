@@ -1,0 +1,67 @@
+@model List<Booking>
+@{
+    ViewData["Title"] = "My bookings";
+    var today = DateTime.Today;
+    var activeCount = Model.Count(b => b.EndDate > today);
+}
+
+<div class="container gh-page">
+    <div class="gh-page-head">
+        <div>
+            <h1>My bookings</h1>
+            <p>@activeCount active, @(Model.Count - activeCount) ended.</p>
+        </div>
+        <a asp-controller="Equipment" asp-action="Index" class="btn btn-gh-outline"><i class="bi bi-grid"></i>Browse the catalog</a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="gh-empty">
+            <i class="bi bi-bag"></i>
+            <h2>You haven't booked anything yet</h2>
+            <p>Pick an item, choose the number of days and it will show up here.</p>
+            <a asp-controller="Equipment" asp-action="Index" class="btn btn-gh">Find something to rent</a>
+        </div>
+    }
+    else
+    {
+        <div class="gh-table-wrap">
+            <table class="gh-table">
+                <thead>
+                    <tr><th>Item</th><th>From</th><th>Return by</th><th>Days</th><th>Total</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var b in Model)
+                    {
+                        var isActive = b.EndDate > today;
+                        <tr>
+                            <td class="gh-td-item">
+                                <div class="gh-item-cell">
+                                    @if (!string.IsNullOrEmpty(b.Equipment?.ImagePath)) { <img src="@b.Equipment.ImagePath" alt="" /> } else { <span class="gh-thumb-empty"></span> }
+                                    <a asp-controller="Equipment" asp-action="Details" asp-route-id="@b.EquipmentId">@b.Equipment?.Name</a>
+                                </div>
+                            </td>
+                            <td data-label="From">@b.StartDate.ToString("d MMM yyyy")</td>
+                            <td data-label="Return by">@b.EndDate.ToString("d MMM yyyy")</td>
+                            <td data-label="Days">@b.Days</td>
+                            <td data-label="Total" class="fw-bold text-nowrap">@Pricing.Format(b.TotalPrice)</td>
+                            <td data-label="Status">
+                                @if (isActive) { <span class="gh-pill gh-pill-active">Active</span> }
+                                else { <span class="gh-pill gh-pill-ended">Ended</span> }
+                            </td>
+                            <td class="gh-td-actions text-end">
+                                @if (isActive)
+                                {
+                                    <form asp-action="Cancel" asp-route-id="@b.Id" method="post"
+                                          onsubmit="return confirm('Cancel this booking? The item will be free for others to book.');">
+                                        <button type="submit" class="btn btn-gh-danger-outline btn-sm">Cancel booking</button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

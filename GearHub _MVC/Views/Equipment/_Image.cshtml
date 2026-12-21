@@ -1,0 +1,13 @@
+@model Equipment
+@* The item photo, or the category icon when the item has no photo yet. *@
+@if (!string.IsNullOrEmpty(Model.ImagePath))
+{
+    <img src="@Model.ImagePath" alt="@Model.Name" class="equipment-image" loading="lazy" />
+}
+else
+{
+    <div class="equipment-image equipment-image-placeholder">
+        <i class="bi @(Model.Category?.IconClass ?? "bi-box-seam")" aria-hidden="true"></i>
+        <span>No photo yet</span>
+    </div>
+}

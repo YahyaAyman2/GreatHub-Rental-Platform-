@@ -1,0 +1,88 @@
+@model List<Equipment>
+@* The Admin's equipment page: every item in one table, with Edit and Delete. *@
+@{
+    ViewData["Title"] = "Equipment";
+    var availableCount = Model.Count(e => e.IsAvailable);
+    var bookedCount = Model.Count(e => e.ActiveBooking != null);
+    var maintenanceCount = Model.Count(e => e.IsUnderMaintenance);
+}
+
+<div class="container gh-page pt-4">
+    <div class="gh-page-head mb-2">
+        <div>
+            <h1>Equipment</h1>
+            <p>@Model.Count items: @availableCount available, @bookedCount booked, @maintenanceCount in maintenance.</p>
+        </div>
+        <a asp-action="Create" class="btn btn-gh"><i class="bi bi-plus-lg"></i>Add equipment</a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="gh-empty">
+            <i class="bi bi-box-seam"></i>
+            <h2>No equipment yet</h2>
+            <p>Add the first item so customers can start booking.</p>
+            <a asp-action="Create" class="btn btn-gh"><i class="bi bi-plus-lg"></i>Add equipment</a>
+        </div>
+    }
+    else
+    {
+        <partial name="_Filters" model="Model" />
+
+        <div class="gh-table-wrap">
+            <table class="gh-table">
+                <thead>
+                    <tr><th>Item</th><th>Category</th><th>Price</th><th>Status</th><th>Booked by</th><th><span class="visually-hidden">Actions</span></th></tr>
+                </thead>
+                @* Each row carries data-category-id and data-search for the filters in site.js. *@
+                <tbody id="catalogGrid">
+                    @foreach (var item in Model)
+                    {
+                        var booking = item.ActiveBooking;
+                        <tr data-category-id="@item.CategoryId"
+                            data-search="@($"{item.Name} {item.Brand} {item.Category?.Name}".ToLower())">
+                            <td class="gh-td-item">
+                                <div class="gh-item-cell">
+                                    @if (!string.IsNullOrEmpty(item.ImagePath)) { <img src="@item.ImagePath" alt="" /> } else { <span class="gh-thumb-empty"></span> }
+                                    <div>
+                                        <a asp-action="Details" asp-route-id="@item.Id">@item.Name</a>
+                                        @if (!string.IsNullOrEmpty(item.Brand)) { <div class="gh-muted small">@item.Brand</div> }
+                                    </div>
+                                </div>
+                            </td>
+                            <td data-label="Category">@item.Category?.Name</td>
+                            <td data-label="Price" class="fw-bold text-nowrap"><span>@Pricing.Format(item.PricePerDay) <span class="gh-muted fw-normal small">/ day</span></span></td>
+                            <td data-label="Status"><partial name="_StatusTag" model="item" /></td>
+                            <td data-label="Booked by">
+                                @if (booking != null)
+                                {
+                                    <div>
+                                        <div>@booking.User?.FullName</div>
+                                        <div class="gh-muted small">@booking.Days day@(booking.Days == 1 ? "" : "s"), back on @booking.EndDate.ToString("d MMM")</div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="gh-muted">None</span>
+                                }
+                            </td>
+                            <td class="gh-td-actions text-end">
+                                <div class="d-inline-flex gap-2">
+                                    <a class="gh-icon-btn" asp-action="Edit" asp-route-id="@item.Id" title="Edit @item.Name" aria-label="Edit @item.Name"><i class="bi bi-pencil"></i></a>
+                                    <a class="gh-icon-btn danger" asp-action="Delete" asp-route-id="@item.Id" title="Delete @item.Name" aria-label="Delete @item.Name"><i class="bi bi-trash3"></i></a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="gh-empty mt-3" id="catalogNoResults" hidden>
+            <i class="bi bi-search"></i>
+            <h2>No equipment matches your search</h2>
+            <p>Try another name, or pick a different category.</p>
+            <button type="button" class="btn btn-gh-outline" id="catalogReset">Clear filters</button>
+        </div>
+    }
+</div>

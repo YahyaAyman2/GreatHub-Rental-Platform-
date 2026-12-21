@@ -1,0 +1,112 @@
+@{
+    // Which page are we on? Used to underline the current link in the navbar.
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+
+    string Active(string controller, string? action = null) =>
+        currentController == controller && (action == null || currentAction == action) ? "active" : "";
+
+    var isLoggedIn = User.Identity?.IsAuthenticated == true;
+    var isAdmin = User.IsInRole("Admin");
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · GearHub</title>
+    <link rel="preload" href="~/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="gh-skip" href="#main">Skip to content</a>
+
+    <nav class="navbar navbar-expand-lg gh-nav" aria-label="Main">
+        <div class="container">
+            <a class="gh-logo" asp-controller="Home" asp-action="Index">
+                <span class="gh-logo-tag" aria-hidden="true"></span>GearHub
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                    aria-controls="mainMenu" aria-expanded="false" aria-label="Open menu">
+                <i class="bi bi-list fs-4"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainMenu">
+                <ul class="navbar-nav ms-lg-4 me-auto gap-lg-1">
+                    @if (isLoggedIn)
+                    {
+                        <li class="nav-item"><a class="nav-link @Active("Home")" asp-controller="Home" asp-action="Index">@(isAdmin ? "Dashboard" : "Home")</a></li>
+                    }
+                    @* The catalog is for customers and visitors. The Admin gets "Equipment" instead. *@
+                    @if (!isAdmin)
+                    {
+                        <li class="nav-item"><a class="nav-link @Active("Equipment", "Index")" asp-controller="Equipment" asp-action="Index">Catalog</a></li>
+                    }
+                    @if (User.IsInRole("User"))
+                    {
+                        <li class="nav-item"><a class="nav-link @Active("Bookings", "My")" asp-controller="Bookings" asp-action="My">My bookings</a></li>
+                    }
+                    @if (isAdmin)
+                    {
+                        <li class="nav-item"><a class="nav-link @Active("Equipment", "Manage")" asp-controller="Equipment" asp-action="Manage">Equipment</a></li>
+                        <li class="nav-item"><a class="nav-link @Active("Equipment", "Create")" asp-controller="Equipment" asp-action="Create">Add equipment</a></li>
+                        <li class="nav-item"><a class="nav-link @Active("Bookings", "Index")" asp-controller="Bookings" asp-action="Index">All bookings</a></li>
+                    }
+                    @if (isLoggedIn)
+                    {
+                        <li class="nav-item"><a class="nav-link @Active("Profile")" asp-controller="Profile" asp-action="Index">My profile</a></li>
+                    }
+                </ul>
+                <partial name="_LoginPartial" />
+            </div>
+        </div>
+    </nav>
+
+    <main id="main">
+        @if (TempData["Success"] != null || TempData["Error"] != null)
+        {
+            <div class="container pt-4">
+                <partial name="_Alerts" />
+            </div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="gh-footer">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <a class="gh-logo" asp-controller="Home" asp-action="Index"><span class="gh-logo-tag" aria-hidden="true"></span>GearHub</a>
+                <div class="mt-2">Cameras, laptops, projectors and outdoor gear, rented by the day.</div>
+            </div>
+            <div class="d-flex flex-wrap gap-3">
+                @if (isAdmin)
+                {
+                    <a asp-controller="Equipment" asp-action="Manage">Equipment</a>
+                }
+                else
+                {
+                    <a asp-controller="Equipment" asp-action="Index">Catalog</a>
+                }
+                @if (isLoggedIn)
+                {
+                    <a asp-controller="Profile" asp-action="Index">My profile</a>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login">Log in</a>
+                    <a asp-controller="Account" asp-action="Register">Create an account</a>
+                }
+                <span>&copy; @DateTime.Now.Year GearHub</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

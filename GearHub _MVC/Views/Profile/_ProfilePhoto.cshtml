@@ -1,0 +1,12 @@
+@model ApplicationUser
+@* The user's photo, or their first initial in a circle when there is no photo. *@
+@if (!string.IsNullOrEmpty(Model.ProfileImagePath))
+{
+    <img src="@Model.ProfileImagePath" alt="@Model.FullName" class="profile-photo" />
+}
+else
+{
+    <div class="profile-photo profile-photo-initial" aria-hidden="true">
+        @(string.IsNullOrEmpty(Model.FullName) ? "?" : Model.FullName.Substring(0, 1).ToUpper())
+    </div>
+}

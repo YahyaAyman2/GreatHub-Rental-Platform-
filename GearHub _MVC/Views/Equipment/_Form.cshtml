@@ -1,0 +1,71 @@
+@model EquipmentFormViewModel
+@* Shared by Create and Edit, so the fields are written only once. *@
+
+<div asp-validation-summary="ModelOnly" role="alert"></div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="gh-panel">
+            <h2 class="gh-panel-title">Item details</h2>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" placeholder="e.g. Sony Alpha a7 IV" />
+                <span asp-validation-for="Name"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Brand" class="form-label"></label>
+                    <input asp-for="Brand" class="form-control" placeholder="e.g. Sony" />
+                    <span asp-validation-for="Brand"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="CategoryId" class="form-label"></label>
+                    <select asp-for="CategoryId" asp-items="Model.Categories" class="form-select">
+                        <option value="">Choose a category</option>
+                    </select>
+                    <span asp-validation-for="CategoryId"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PricePerDay" class="form-label"></label>
+                <input asp-for="PricePerDay" class="form-control" step="0.01" placeholder="e.g. 950" />
+                <span asp-validation-for="PricePerDay"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="5" placeholder="What's included, condition, specs customers should know"></textarea>
+                <span asp-validation-for="Description"></span>
+            </div>
+
+            <div class="form-check">
+                <input asp-for="IsUnderMaintenance" class="form-check-input" />
+                <label asp-for="IsUnderMaintenance" class="form-check-label"></label>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="gh-panel">
+            <h2 class="gh-panel-title">Photo</h2>
+            @* site.js shows the picked photo here before the form is sent. *@
+            <div class="gh-upload-preview mb-3" id="imagePreview">
+                @if (!string.IsNullOrEmpty(Model.ExistingImagePath))
+                {
+                    <img src="@Model.ExistingImagePath" alt="Current photo" />
+                }
+                else
+                {
+                    <span><i class="bi bi-image me-1"></i>No photo chosen</span>
+                }
+            </div>
+            <label asp-for="ImageFile" class="form-label">@(string.IsNullOrEmpty(Model.ExistingImagePath) ? "Upload a photo" : "Replace the photo")</label>
+            <input asp-for="ImageFile" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp" data-preview="imagePreview" />
+            <div class="form-text">JPG, PNG or WEBP, up to 2 MB. Optional.</div>
+            <span asp-validation-for="ImageFile"></span>
+        </div>
+    </div>
+</div>

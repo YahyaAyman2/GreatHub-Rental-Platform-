@@ -1,0 +1,14 @@
+@model Equipment
+@* The rental tag: shows the item's real status. Used on cards, details and delete pages. *@
+@if (Model.IsUnderMaintenance)
+{
+    <span class="gh-tag gh-tag-maintenance">In maintenance</span>
+}
+else if (Model.ActiveBooking != null)
+{
+    <span class="gh-tag gh-tag-booked">Back on @Model.ActiveBooking.EndDate.ToString("d MMM")</span>
+}
+else
+{
+    <span class="gh-tag gh-tag-available">Available</span>
+}

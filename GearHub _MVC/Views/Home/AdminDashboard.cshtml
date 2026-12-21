@@ -1,0 +1,116 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var today = DateTime.Today;
+}
+
+<div class="container gh-page">
+    <div class="gh-page-head">
+        <div>
+            <h1>Good to see you, @Model.FirstName</h1>
+            <p>Here's what's on the counter today, @today.ToString("dddd d MMMM").</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-controller="Bookings" asp-action="Index" class="btn btn-gh-outline"><i class="bi bi-receipt"></i>All bookings</a>
+            <a asp-controller="Equipment" asp-action="Create" class="btn btn-gh"><i class="bi bi-plus-lg"></i>Add equipment</a>
+        </div>
+    </div>
+
+    @* ---------- Numbers (all counted from the database) ---------- *@
+    <div class="gh-stats mb-4">
+        <div class="gh-stat"><span><i class="bi bi-box-seam"></i>Items</span><strong>@Model.TotalItems</strong></div>
+        <div class="gh-stat"><span><i class="gh-dot" style="background:var(--gh-green)"></i>Available</span><strong>@Model.AvailableCount</strong></div>
+        <div class="gh-stat"><span><i class="gh-dot" style="background:var(--gh-rust)"></i>Booked</span><strong>@Model.BookedCount</strong></div>
+        <div class="gh-stat"><span><i class="gh-dot" style="background:var(--gh-grey)"></i>In maintenance</span><strong>@Model.MaintenanceCount</strong></div>
+        <div class="gh-stat"><span><i class="bi bi-people"></i>Customers</span><strong>@Model.CustomerCount</strong></div>
+        <div class="gh-stat"><span><i class="bi bi-calendar-check"></i>Bookings this month</span><strong>@Model.BookingsThisMonth</strong></div>
+    </div>
+
+    <div class="row g-4">
+        @* ---------- Due back soonest ---------- *@
+        <div class="col-lg-7">
+            <div class="gh-panel h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="gh-panel-title mb-0">Due back soonest</h2>
+                    <a asp-controller="Bookings" asp-action="Index" class="small fw-semibold">All bookings</a>
+                </div>
+                @if (Model.DueBack.Count == 0)
+                {
+                    <p class="gh-muted mb-0"><i class="bi bi-check2-circle me-1"></i>Nothing is out right now. Every item is on the shelf.</p>
+                }
+                else
+                {
+                    <ul class="gh-list">
+                        @foreach (var b in Model.DueBack)
+                        {
+                            var daysLeft = (b.EndDate - today).Days;
+                            <li>
+                                <div class="gh-item-cell" style="min-width:0">
+                                    @if (!string.IsNullOrEmpty(b.Equipment?.ImagePath))
+                                    {
+                                        <img src="@b.Equipment.ImagePath" alt="" />
+                                    }
+                                    else
+                                    {
+                                        <span class="gh-thumb-empty"></span>
+                                    }
+                                    <div style="min-width:0">
+                                        <a asp-controller="Equipment" asp-action="Details" asp-route-id="@b.EquipmentId">@b.Equipment?.Name</a>
+                                        <div class="gh-muted small text-truncate">@b.User?.FullName@(string.IsNullOrEmpty(b.User?.PhoneNumber) ? "" : ", " + b.User.PhoneNumber)</div>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <div class="gh-days-left @(daysLeft <= 1 ? "soon" : "")">@(daysLeft == 1 ? "Tomorrow" : $"In {daysLeft} days")</div>
+                                    <div class="gh-muted small">@b.EndDate.ToString("ddd d MMM")</div>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+
+        @* ---------- In maintenance + latest bookings ---------- *@
+        <div class="col-lg-5 d-flex flex-column gap-4">
+            <div class="gh-panel">
+                <h2 class="gh-panel-title">In maintenance</h2>
+                @if (Model.InMaintenance.Count == 0)
+                {
+                    <p class="gh-muted mb-0">No items in maintenance.</p>
+                }
+                else
+                {
+                    <ul class="gh-list">
+                        @foreach (var e in Model.InMaintenance)
+                        {
+                            <li>
+                                <span><strong>@e.Name</strong><br /><span class="gh-muted small">@e.Category?.Name</span></span>
+                                <a asp-controller="Equipment" asp-action="Edit" asp-route-id="@e.Id" class="btn btn-gh-outline btn-sm">Edit</a>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+
+            <div class="gh-panel">
+                <h2 class="gh-panel-title">Latest bookings</h2>
+                @if (Model.LatestBookings.Count == 0)
+                {
+                    <p class="gh-muted mb-0">No bookings yet. They'll appear here as customers book.</p>
+                }
+                else
+                {
+                    <ul class="gh-list">
+                        @foreach (var b in Model.LatestBookings)
+                        {
+                            <li>
+                                <span><strong>@b.Equipment?.Name</strong><br /><span class="gh-muted small">@b.User?.FullName, @b.Days day@(b.Days == 1 ? "" : "s")</span></span>
+                                <span class="fw-bold text-nowrap">@Pricing.Format(b.TotalPrice)</span>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+</div>

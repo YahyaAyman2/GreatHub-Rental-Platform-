@@ -1,0 +1,101 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Create an account";
+}
+
+<div class="gh-auth">
+    <div class="gh-auth-photo">
+        <img src="~/images/site/auth-gear.jpg" alt="" />
+        <div class="gh-auth-quote">
+            <h2>Rent the gear, skip the price tag.</h2>
+            <p>Cameras, laptops, projectors and outdoor gear by the day, with the total shown before you book.</p>
+        </div>
+    </div>
+
+    <div class="gh-auth-form wide">
+        <div>
+            <h1 class="mb-2">Create your account</h1>
+            <p class="gh-muted mb-4">Already have one? <a asp-action="Login">Log in</a></p>
+
+            @* enctype="multipart/form-data" is needed so the photo file is sent *@
+            <form asp-action="Register" method="post" enctype="multipart/form-data" novalidate>
+                @* Errors that belong to no single field, e.g. "Email is already taken" *@
+                <div asp-validation-summary="ModelOnly" role="alert"></div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="FullName" class="form-label"></label>
+                        <input asp-for="FullName" class="form-control" autocomplete="name" />
+                        <span asp-validation-for="FullName"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" autocomplete="email" placeholder="you@example.com" />
+                        <span asp-validation-for="Email"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="PhoneNumber" class="form-label"></label>
+                        <input asp-for="PhoneNumber" class="form-control" type="tel" autocomplete="tel" placeholder="01012345678" />
+                        <span asp-validation-for="PhoneNumber"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Address" class="form-label"></label>
+                        <input asp-for="Address" class="form-control" autocomplete="street-address" placeholder="Street, city" />
+                        <span asp-validation-for="Address"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Gender" class="form-label"></label>
+                        <select asp-for="Gender" class="form-select">
+                            <option value="">Choose</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                        <span asp-validation-for="Gender"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="DateOfBirth" class="form-label"></label>
+                        <input asp-for="DateOfBirth" class="form-control" type="date" />
+                        <span asp-validation-for="DateOfBirth"></span>
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <label asp-for="ProfileImage" class="form-label"></label>
+                        <div class="d-flex align-items-center gap-3">
+                            @* site.js shows the picked photo here. *@
+                            <div class="gh-photo-preview" id="profilePreview" data-hide-when-empty="true" hidden></div>
+                            <input asp-for="ProfileImage" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp" data-preview="profilePreview" />
+                        </div>
+                        <div class="form-text">JPG, PNG or WEBP, up to 2 MB.</div>
+                        <span asp-validation-for="ProfileImage"></span>
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <label asp-for="Bio" class="form-label"></label>
+                        <textarea asp-for="Bio" class="form-control" rows="3" placeholder="A few words about you"></textarea>
+                        <span asp-validation-for="Bio"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                        <div class="form-text">8+ characters, with a lower-case letter and a number.</div>
+                        <span asp-validation-for="Password"></span>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="ConfirmPassword" class="form-label"></label>
+                        <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="ConfirmPassword"></span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-gh w-100 btn-lg">Create account</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
