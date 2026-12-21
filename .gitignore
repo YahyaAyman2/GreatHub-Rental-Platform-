@@ -491,3 +491,5 @@ GearHub _MVC/wwwroot/uploads/*
 !GearHub _MVC/wwwroot/uploads/.gitkeep
 # Empty helper file
 GIT.gitignore.txt
+# Live-server settings (database password + admin password): never upload
+appsettings.Production.json

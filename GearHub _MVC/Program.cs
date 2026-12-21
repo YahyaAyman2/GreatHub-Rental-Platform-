@@ -61,6 +61,12 @@ namespace GearHub
             // live per request; at startup there is no request, so we make one.
             using (var scope = app.Services.CreateScope())
             {
+                // Create or update the database tables (applies any migration not applied yet).
+                // On the live server this builds the whole database on the first start,
+                // so nobody has to run "Update-Database" there by hand.
+                var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+                await db.Database.MigrateAsync();
+
                 await DbSeeder.SeedAsync(scope.ServiceProvider, app.Configuration);
             }
 
