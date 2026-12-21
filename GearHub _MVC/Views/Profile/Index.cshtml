@@ -18,7 +18,7 @@
                     <partial name="_ProfilePhoto" model="Model" />
                     <h1 class="h4 mt-3 mb-1">@Model.FullName</h1>
                     <p class="soft-text mb-2">@Model.Email</p>
-                    <span class="admin-label" style="background:@(isAdmin ? "var(--color-slate)" : "var(--color-yellow)");color:@(isAdmin ? "#fff" : "var(--color-slate)")">@(isAdmin ? "Admin" : "Customer")</span>
+                    <span class="admin-label" style="background:@(isAdmin ? "rgb(27, 36, 48)" : "rgb(255, 200, 61)");color:@(isAdmin ? "rgb(255, 255, 255)" : "rgb(27, 36, 48)")">@(isAdmin ? "Admin" : "Customer")</span>
                     @if (!string.IsNullOrWhiteSpace(Model.Bio))
                     {
                         <p class="mt-3 mb-0 text-start">@Model.Bio</p>

@@ -408,7 +408,7 @@ The file is split into numbered sections. The main ideas:
 
 | What | How |
 |---|---|
-| **Colors** in one place | CSS variables at the top: `--color-slate` (#1B2430, dark), `--color-paper` (#F5F6F3, background), `--color-yellow` (#FFC83D, main buttons), `--color-green` (available), `--color-rust` (booked or danger), `--color-grey` (maintenance), `--color-steel` (soft text). Change a color here and it changes everywhere |
+| **Colors** | Written directly as `rgb(red, green, blue)`. The main ones: dark slate `rgb(27, 36, 48)` (text, navbar), paper `rgb(245, 246, 243)` (background), yellow `rgb(255, 200, 61)` (main buttons), green `rgb(31, 138, 91)` (available), rust `rgb(194, 65, 12)` (booked, delete), grey `rgb(107, 114, 128)` (maintenance), steel `rgb(91, 102, 117)` (soft text) |
 | **Font** | Archivo, stored in `wwwroot/fonts/archivo-latin.woff2` with `@font-face`. Headings use a wider version of the same font (`font-stretch`) |
 | **Buttons** | `btn-yellow` (yellow), `btn-white`, `btn-darkblue`, `btn-red` and `btn-red-outline`. They are built on Bootstrap's `.btn` by setting Bootstrap's own variables (`--bs-btn-bg` …) |
 | **The status tag** (`status-tag`) | A small paper luggage tag: `clip-path` cuts the pointed end, and a radial mask makes the hole. Its color class (`status-available`, `-booked`, `-maintenance`) matches the item's state |
