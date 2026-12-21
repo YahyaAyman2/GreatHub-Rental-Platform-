@@ -76,9 +76,12 @@ namespace GearHub
             {
                 app.UseExceptionHandler("/Home/Error");
                 app.UseHsts();
-            }
 
-            app.UseHttpsRedirection();
+                // Send http:// visitors to https:// — only on the live server.
+                // On your computer the app runs on http://localhost:5029 only (no https port),
+                // so turning this on there just prints a warning.
+                app.UseHttpsRedirection();
+            }
 
             // Serves files that are added while the app runs, such as equipment images
             // uploaded by the Admin into wwwroot/uploads. (MapStaticAssets below only
