@@ -12,7 +12,7 @@
         </div>
     </div>
 
-    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data" novalidate>
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data" novalidate data-confirm="Are you sure you want to save these changes?">
         <input type="hidden" asp-for="Id" />
         <partial name="_Form" model="Model" />
         <div class="d-flex gap-2 mt-4">

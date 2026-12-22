@@ -8,6 +8,7 @@
 //   2. Price calculator : the day counter and the total on the check-out slip
 //   3. Photo preview    : shows the picked photo before the form is sent
 //   4. Photo check      : refuses wrong file types and files over 2 MB
+//   5. Confirmations    : "Are you sure?" before saving, deleting, booking...
 //
 // The other form checks (required fields, phone number, passwords match...)
 // come from ASP.NET's built-in client validation (_ValidationScriptsPartial),
@@ -19,6 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
     setUpCatalogFilters();
     setUpPriceCalculator();
     setUpPhotoInputs();
+    setUpConfirmations();
 });
 
 
@@ -241,5 +243,31 @@ function setUpPhotoInputs() {
             previewBox.appendChild(img);
             previewBox.hidden = false;
         });
+    });
+}
+
+
+// -----------------------------------------------------------------------------
+// 5. Confirmations: "Are you sure?"
+//
+// Any form with a data-confirm="..." attribute asks that question before it is
+// sent. Example (Views/Equipment/Delete.cshtml):
+//     <form asp-action="Delete" method="post" data-confirm="Are you sure ...?">
+// OK sends the form. Cancel stops it, and nothing changes.
+// -----------------------------------------------------------------------------
+function setUpConfirmations() {
+    // One listener on the whole page catches the submit of every form.
+    // It runs AFTER the form's own checks (validation, the day counter), so the
+    // question only appears when the form is really about to be sent.
+    document.addEventListener("submit", function (event) {
+        var form = event.target;
+        var question = form.getAttribute("data-confirm");
+
+        if (!question) return;              // this form doesn't ask
+        if (event.defaultPrevented) return; // a check already stopped it (e.g. a required field is empty)
+
+        if (!confirm(question)) {
+            event.preventDefault();         // the user clicked Cancel
+        }
     });
 }

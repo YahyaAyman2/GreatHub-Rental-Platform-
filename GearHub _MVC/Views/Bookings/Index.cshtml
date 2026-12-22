@@ -57,7 +57,7 @@
                                 @if (isActive)
                                 {
                                     <form asp-action="End" asp-route-id="@b.Id" method="post"
-                                          onsubmit="return confirm('End this booking now? The item becomes available again today.');">
+                                          data-confirm="End this booking now? The item becomes available again today.">
                                         <button type="submit" class="btn btn-red-outline btn-sm">End now</button>
                                     </form>
                                 }
